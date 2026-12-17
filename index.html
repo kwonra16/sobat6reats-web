@@ -1,711 +1,460 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>6reats ✨ Kenali Kami</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Roboto, sans-serif;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>6reats ✨ Kenali Kami</title>
+<style>
+  :root{
+    --blue:#1F5BFF;
+    --blue-soft:#6F93FF;
+    --ink:#0a0a0a;
+    --panel:#111214;
+    --line:rgba(255,255,255,.14);
+    --text:#e9ecf2;
+    --muted:#9aa1ae;
+    /* Mau pakai foto sebagai latar hero? ganti none dengan url("family invasion.jpeg") */
+    --hero-photo:none;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:110px}
+  body{
+    background:#000;color:var(--text);
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    line-height:1.6;
+  }
+  a{color:inherit;text-decoration:none}
+  img{display:block}
 
-        body {
-            background: linear-gradient(135deg, #e6f0fa 0%, #c7e2ff 50%, #a4cfff 100%);
-            min-height: 100vh;
-            padding: 40px 20px;
-            color: #1a365d;
-        }
+  /* ---------- NAVBAR (putih) ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:50;
+    background:#fff;color:#0a0a0a;
+    display:flex;align-items:center;gap:56px;
+    height:76px;padding:0 48px;
+  }
+  .logo{
+    display:flex;align-items:center;gap:8px;
+    font-family:Impact,"Arial Narrow Bold","Arial Black",sans-serif;
+    font-size:2rem;letter-spacing:.5px;line-height:1;
+  }
+  .logo .gem{
+    width:22px;height:22px;background:var(--blue);
+    transform:rotate(45deg);border-radius:4px;display:block;
+  }
+  .logo small{font-family:inherit;font-weight:300;font-size:2rem;letter-spacing:1px;color:#222}
+  .menu{display:flex;gap:56px;font-weight:800;letter-spacing:.8px;font-size:.95rem}
+  .menu a{padding:6px 0;border-bottom:2px solid transparent}
+  .menu a.active{border-bottom-color:#0a0a0a}
+  .menu a:hover{border-bottom-color:var(--blue)}
+  .top-social{margin-left:auto;display:flex;gap:26px;font-weight:700;font-size:.85rem;letter-spacing:.6px}
+  .top-social a:hover{color:var(--blue)}
 
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
+  /* ---------- SUB-NAV (hitam) ---------- */
+  .subbar{
+    background:#000;display:flex;gap:48px;align-items:center;
+    height:64px;padding:0 48px;
+    font-weight:800;letter-spacing:.8px;color:#8d8d8d;font-size:.95rem;
+  }
+  .subbar a:hover{color:#fff}
 
-        header {
-            text-align: center;
-            margin-bottom: 35px;
-            padding-bottom: 30px;
-            border-bottom: 2px solid #6fa8dc;
-        }
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;min-height:calc(100vh - 140px);
+    display:flex;flex-direction:column;justify-content:flex-end;align-items:center;
+    padding:80px 24px 70px;text-align:center;overflow:hidden;
+    background:
+      radial-gradient(1200px 500px at 70% -10%,rgba(255,255,255,.14),transparent 60%),
+      linear-gradient(180deg,#3a3a3c 0%,#1c1c1e 55%,#050505 100%);
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background-image:var(--hero-photo);background-size:cover;background-position:center;
+    filter:grayscale(1) blur(6px) brightness(.45);opacity:.7;
+  }
+  .hero > *{position:relative}
+  .hero h1{
+    display:flex;align-items:center;justify-content:center;gap:2.2vw;
+    font-family:Impact,"Arial Narrow Bold","Arial Black",sans-serif;
+    font-size:clamp(4rem,14vw,12rem);line-height:.95;letter-spacing:-.01em;color:#fff;
+  }
+  .hero h1 .gem{
+    width:.52em;height:.52em;background:var(--blue);
+    transform:rotate(45deg);border-radius:.08em;display:block;
+  }
+  .hero .tag{margin-top:18px;font-size:clamp(1rem,2vw,1.4rem);letter-spacing:.35em;text-transform:uppercase;color:#d7dbe4}
+  .pill{
+    margin-top:28px;display:inline-block;background:var(--blue);color:#fff;
+    padding:12px 28px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:.85rem;
+    border-radius:999px;
+  }
+  .hero-cta{margin-top:26px;display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+  .btn{
+    border:1.5px solid #fff;color:#fff;padding:11px 26px;border-radius:999px;
+    font-weight:700;letter-spacing:.1em;font-size:.82rem;text-transform:uppercase;
+    transition:.25s;
+  }
+  .btn:hover{background:var(--blue);border-color:var(--blue)}
 
-        h1 {
-            font-size: 3.5rem;
-            color: #2b6cb0;
-            margin-bottom: 10px;
-            letter-spacing: 4px;
-            text-shadow: 0 4px 10px rgba(43, 108, 176, 0.2);
-        }
+  /* ---------- INTRO (gaya bingkai bertumpuk) ---------- */
+  .statement{
+    position:relative;background:#000;overflow:hidden;
+    padding:150px 24px;text-align:center;
+  }
+  .frames{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+  .frames i{
+    position:absolute;border:1px solid rgba(31,91,255,.35);border-radius:10px;
+  }
+  .frames i:nth-child(1){width:min(86vw,1050px);height:min(70vh,540px)}
+  .frames i:nth-child(2){width:min(66vw,780px);height:min(52vh,400px)}
+  .frames i:nth-child(3){width:min(44vw,520px);height:min(34vh,260px)}
+  .frames i:nth-child(4){width:min(24vw,290px);height:min(18vh,140px)}
+  .statement h2{
+    position:relative;
+    font-size:clamp(2.4rem,7.4vw,6.4rem);line-height:.92;letter-spacing:-.045em;
+    font-weight:900;text-transform:uppercase;color:var(--blue);
+  }
+  .statement p{
+    position:relative;max-width:720px;margin:44px auto 0;
+    font-size:1.1rem;color:#c9ced8;line-height:1.9;
+  }
 
-        .subtitle {
-            font-size: 1.2rem;
-            color: #2c5282;
-            margin-bottom: 15px;
-        }
+  /* ---------- UMUM ---------- */
+  section.block{padding:110px 48px;max-width:1280px;margin:0 auto}
+  .eyebrow{color:var(--blue-soft);font-weight:800;letter-spacing:.3em;font-size:.8rem;text-transform:uppercase}
+  .title{
+    font-size:clamp(2.4rem,6vw,4.8rem);font-weight:900;text-transform:uppercase;
+    letter-spacing:-.04em;line-height:.95;margin:10px 0 48px;color:#fff;
+  }
+  .title em{font-style:normal;color:var(--blue)}
 
-        .anniversary {
-            display: inline-block;
-            background: linear-gradient(90deg, #3182ce, #2b6cb0);
-            color: #fff;
-            padding: 12px 28px;
-            border-radius: 50px;
-            font-weight: bold;
-            font-size: 1.1rem;
-            box-shadow: 0 6px 15px rgba(49, 130, 206, 0.35);
-            margin-bottom: 25px;
-        }
+  /* ---------- SCHEDULE ---------- */
+  .sched{display:grid;grid-template-columns:2fr 1fr;gap:48px}
+  .sched h3{
+    font-size:.85rem;letter-spacing:.25em;text-transform:uppercase;color:var(--muted);
+    padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:6px;
+  }
+  .row{
+    display:grid;grid-template-columns:190px 1fr;gap:20px;align-items:baseline;
+    padding:16px 0;border-bottom:1px solid var(--line);transition:.25s;
+  }
+  .row:hover{padding-left:12px;background:linear-gradient(90deg,rgba(31,91,255,.14),transparent)}
+  .row .d{font-weight:800;color:var(--blue-soft);letter-spacing:.03em}
+  .row .e{font-weight:600;color:#fff}
+  .upcoming .row{border-bottom-color:var(--blue)}
+  .upcoming .d{color:#fff}
+  .upcoming .e{color:var(--blue-soft);font-size:1.2rem}
 
-        .sosmed-utama {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 15px;
-            margin-bottom: 10px;
-        }
+  /* ---------- MEMBER ---------- */
+  .members{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:26px}
+  .card{
+    position:relative;background:var(--panel);border:1px solid var(--line);
+    border-radius:14px;padding:30px 28px 28px;overflow:hidden;transition:.3s;
+  }
+  .card::before{
+    content:"";position:absolute;left:0;top:0;height:4px;width:100%;background:var(--blue);
+    transform:scaleX(.25);transform-origin:left;transition:.35s;
+  }
+  .card:hover{transform:translateY(-8px);border-color:var(--blue)}
+  .card:hover::before{transform:scaleX(1)}
+  .card-head{display:flex;gap:18px;align-items:center;margin-bottom:20px}
+  .avatar{
+    width:86px;height:86px;border-radius:50%;object-fit:cover;background:#222;
+    border:2px solid var(--blue);
+  }
+  .stage{font-size:2.1rem;font-weight:900;letter-spacing:-.03em;text-transform:uppercase;line-height:1;color:#fff}
+  .real{color:var(--muted);margin-top:4px}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
+  .chip{
+    border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.85rem;color:#d9deea;
+  }
+  .chip.ig{border-color:var(--blue);color:#fff;transition:.2s}
+  .chip.ig:hover{background:var(--blue)}
+  .quote{font-style:italic;color:#c4cad6;line-height:1.75;border-left:3px solid var(--blue);padding-left:14px}
 
-        .sosmed-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 10px 22px;
-            border-radius: 50px;
-            font-size: 1rem;
-            font-weight: 600;
-            text-decoration: none;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-        }
+  /* ---------- GALERI ---------- */
+  .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px}
+  .gallery.family{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+  figure{position:relative;overflow:hidden;border-radius:12px;background:#151515;border:1px solid var(--line)}
+  figure img{width:100%;height:240px;object-fit:cover;filter:grayscale(.55);transition:.45s}
+  .family figure img{height:300px}
+  figure:hover img{filter:none;transform:scale(1.06)}
+  figcaption{
+    padding:12px 16px;font-weight:700;font-size:.9rem;letter-spacing:.04em;color:#fff;
+    border-top:2px solid var(--blue);background:#0d0d0e;
+  }
 
-        .sosmed-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 6px 18px rgba(0,0,0,0.18);
-        }
+  /* ---------- AGENSI ---------- */
+  .agency{
+    margin:0 48px 110px;padding:70px 24px;text-align:center;
+    border:1px solid var(--blue);border-radius:14px;
+    background:linear-gradient(180deg,rgba(31,91,255,.16),transparent);
+  }
+  .agency h3{font-size:clamp(2rem,5vw,3.6rem);font-weight:900;letter-spacing:-.04em;text-transform:uppercase}
+  .agency p{color:var(--muted);margin:10px 0 28px}
+  .agency .links{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
 
-        .btn-ig {
-            background: linear-gradient(90deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
-            color: #fff;
-        }
+  /* ---------- FOOTER ---------- */
+  footer{
+    border-top:1px solid var(--line);padding:48px 48px 56px;text-align:center;
+    color:var(--muted);line-height:1.9;
+  }
+  footer strong{color:#fff}
 
-        .btn-tiktok {
-            background: linear-gradient(90deg, #000, #333);
-            color: #fff;
-        }
-
-        .intro {
-            text-align: center;
-            font-size: 1.15rem;
-            line-height: 1.8;
-            max-width: 800px;
-            margin: 30px auto 50px;
-            color: #2a4365;
-        }
-
-        .judul-bagian {
-            text-align: center;
-            font-size: 1.8rem;
-            color: #2b6cb0;
-            margin: 60px 0 30px;
-            letter-spacing: 2px;
-        }
-
-        .jadwal-section {
-            background: rgba(255, 255, 255, 0.9);
-            border-radius: 24px;
-            padding: 35px;
-            margin: 60px 0;
-            border: 2px solid #6fa8dc;
-            box-shadow: 0 8px 25px rgba(49, 130, 206, 0.15);
-        }
-
-        .jadwal-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-        }
-
-        .jadwal-kolom h4 {
-            font-size: 1.2rem;
-            color: #2c5282;
-            text-align: center;
-            padding: 10px;
-            border-radius: 12px;
-            margin-bottom: 18px;
-        }
-
-        .jadwal-lama h4 {
-            background: linear-gradient(90deg, #e2e8f0, #cbd5e0);
-            color: #2d3748;
-        }
-
-        .jadwal-baru h4 {
-            background: linear-gradient(90deg, #ebf8ff, #bee3f8);
-            color: #2b6cb0;
-        }
-
-        .jadwal-item {
-            padding: 12px 15px;
-            margin-bottom: 10px;
-            border-radius: 10px;
-            background: rgba(247, 250, 252, 0.8);
-            border-left: 4px solid #90cdf4;
-        }
-
-        .jadwal-item .tanggal {
-            font-weight: bold;
-            color: #2b6cb0;
-            display: block;
-            margin-bottom: 4px;
-        }
-
-        .jadwal-item .kegiatan {
-            color: #2a4365;
-            font-size: 0.95rem;
-        }
-
-        .members-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 30px;
-            margin-bottom: 60px;
-        }
-
-        .member-card {
-            background: rgba(255, 255, 255, 0.85);
-            border-radius: 24px;
-            padding: 30px 25px;
-            box-shadow: 0 8px 25px rgba(49, 130, 206, 0.15);
-            transition: all 0.35s ease;
-            border-top: 6px solid;
-            backdrop-filter: blur(8px);
-        }
-
-        .member-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 14px 35px rgba(49, 130, 206, 0.25);
-            background: rgba(255, 255, 255, 0.95);
-        }
-
-        .member-card.shinyu { border-color: #3182ce; }
-        .member-card.dohoon { border-color: #2c5282; }
-        .member-card.youngjae { border-color: #4299e1; }
-        .member-card.hanjin { border-color: #2b6cb0; }
-        .member-card.jihoon { border-color: #63b3ed; }
-        .member-card.kyungmin { border-color: #90cdf4; }
-
-        .kepala-kartu {
-            display: flex;
-            align-items: center;
-            margin-bottom: 15px;
-        }
-
-        .foto-profil {
-            width: 80px;
-            height: 80px;
-            border-radius: 50%;
-            object-fit: cover;
-            margin-right: 15px;
-            background: #e2e8f0;
-        }
-
-        .stage-name {
-            font-size: 1.85rem;
-            font-weight: bold;
-            margin-bottom: 3px;
-        }
-
-        .shinyu .stage-name { color: #2b6cb0; }
-        .dohoon .stage-name { color: #1a365d; }
-        .youngjae .stage-name { color: #2b6cb0; }
-        .hanjin .stage-name { color: #2c5282; }
-        .jihoon .stage-name { color: #3182ce; }
-        .kyungmin .stage-name { color: #4299e1; }
-
-        .real-name {
-            font-size: 1rem;
-            color: #4a5568;
-        }
-
-        .birth-date {
-            display: inline-block;
-            background: linear-gradient(90deg, #ebf4ff, #dbebff);
-            padding: 7px 16px;
-            border-radius: 20px;
-            font-size: 0.95rem;
-            color: #2b6cb0;
-            margin-bottom: 12px;
-            font-weight: 500;
-        }
-
-        .info-tambahan {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-bottom: 12px;
-        }
-
-        .mbti-badge {
-            display: inline-block;
-            background: linear-gradient(90deg, #e0f0ff, #c7e2ff);
-            padding: 6px 14px;
-            border-radius: 20px;
-            font-size: 0.9rem;
-            color: #2b6cb0;
-            font-weight: 600;
-        }
-
-        .ig-link {
-            display: inline-block;
-            background: linear-gradient(90deg, #ffd9e8, #ffb3d1);
-            padding: 6px 14px;
-            border-radius: 20px;
-            font-size: 0.9rem;
-            color: #c53083;
-            font-weight: 500;
-            text-decoration: none;
-            transition: transform 0.2s ease;
-        }
-
-        .ig-link:hover {
-            transform: scale(1.05);
-        }
-
-        .message {
-            font-style: italic;
-            line-height: 1.7;
-            color: #2a4365;
-            margin-top: 12px;
-        }
-
-        .galeri {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 25px;
-            margin-bottom: 40px;
-        }
-
-        .bungkus-foto {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .foto-item {
-            width: 100%;
-            height: 180px;
-            object-fit: cover;
-            border-radius: 16px;
-            box-shadow: 0 6px 18px rgba(49, 130, 206, 0.15);
-            transition: transform 0.3s ease;
-            background: #e2e8f0;
-        }
-
-        .foto-item:hover {
-            transform: scale(1.05);
-        }
-
-        .keterangan-foto {
-            text-align: center;
-            margin-top: 10px;
-            color: #2b6cb0;
-            font-size: 0.9rem;
-            font-weight: 500;
-        }
-
-        .foto-keluarga {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 20px;
-            max-width: 700px;
-            margin: 0 auto;
-        }
-
-        .foto-keluarga .foto-item {
-            height: 200px;
-            border: 3px solid #90cdf4;
-            box-shadow: 0 6px 20px rgba(49, 130, 206, 0.18);
-        }
-
-        .agensi-section {
-            background: rgba(255, 255, 255, 0.9);
-            border-radius: 24px;
-            padding: 35px;
-            margin: 60px 0;
-            border: 2px solid #2c5282;
-            box-shadow: 0 8px 25px rgba(44, 82, 130, 0.15);
-            text-align: center;
-        }
-
-        .agensi-judul {
-            font-size: 1.5rem;
-            color: #2c5282;
-            font-weight: bold;
-            margin-bottom: 8px;
-        }
-
-        .agensi-desc {
-            color: #4a5568;
-            margin-bottom: 25px;
-        }
-
-        .agensi-sosmed {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
-
-        .agensi-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 10px 24px;
-            border-radius: 50px;
-            font-size: 1rem;
-            font-weight: 600;
-            text-decoration: none;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-        }
-
-        .agensi-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 6px 18px rgba(0,0,0,0.2);
-        }
-
-        .btn-agensi-ig {
-            background: linear-gradient(90deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
-            color: #fff;
-        }
-
-        .btn-agensi-yt {
-            background: #ff0000;
-            color: #fff;
-        }
-
-        .btn-agensi-tt {
-            background: linear-gradient(90deg, #000, #333);
-            color: #fff;
-        }
-
-        footer {
-            text-align: center;
-            margin-top: 20px;
-            padding-top: 30px;
-            border-top: 2px solid #90cdf4;
-            font-size: 1.05rem;
-            color: #2a4365;
-            line-height: 1.8;
-        }
-    </style>
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:900px){
+    .topbar{padding:0 20px;gap:20px;height:66px}
+    .logo,.logo small{font-size:1.6rem}
+    .menu{gap:20px;font-size:.8rem;overflow-x:auto;white-space:nowrap}
+    .top-social{display:none}
+    .subbar{padding:0 20px;gap:28px;height:54px}
+    section.block{padding:80px 20px}
+    .sched{grid-template-columns:1fr;gap:40px}
+    .row{grid-template-columns:130px 1fr;gap:12px}
+    .agency{margin:0 20px 80px}
+    .statement{padding:110px 20px}
+  }
+  @media (max-width:520px){
+    .logo small{display:none}
+    .members{grid-template-columns:1fr}
+    .row{grid-template-columns:1fr;gap:2px}
+  }
+</style>
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1>💙 6reats 💙</h1>
-            <p class="subtitle">6 Bintang • Satu Langit • Satu Harapan</p>
-            <div class="anniversary">🎂 Anniversary: 11 November 2024</div>
 
-            <div class="sosmed-utama">
-                <a href="https://www.instagram.com/sobat6reats?igsh=aW9lbTM4aDJ2bjI3" target="_blank" class="sosmed-btn btn-ig">
-                    📷 Instagram
-                </a>
-                <a href="https://www.tiktok.com/@sobat.6reats?_r=1&_t=ZS-992q61W8XUP" target="_blank" class="sosmed-btn btn-tiktok">
-                    🎵 TikTok
-                </a>
-            </div>
-        </header>
+<!-- NAVBAR PUTIH -->
+<header class="topbar">
+  <a href="#top" class="logo"><span class="gem"></span>6REATS<small>WEBSITE</small></a>
+  <nav class="menu" id="menu">
+    <a href="#schedule">SCHEDULE</a>
+    <a href="#member">MEMBER</a>
+    <a href="#memory">MEMORY</a>
+    <a href="#family">FAMILY</a>
+  </nav>
+  <div class="top-social">
+    <a href="https://www.instagram.com/sobat6reats?igsh=aW9lbTM4aDJ2bjI3" target="_blank" rel="noopener">INSTAGRAM</a>
+    <a href="https://www.tiktok.com/@sobat.6reats?_r=1&_t=ZS-992q61W8XUP" target="_blank" rel="noopener">TIKTOK</a>
+  </div>
+</header>
 
-        <section class="intro">
-            <p>Selamat datang! 🤍<br>
-            Enam bintang yang bersatu dalam samudra biru, kami berlayar bersama membawa harapan, mimpi, dan semangat yang tak pernah padam. Yuk kenalan!</p>
-        </section>
+<!-- SUB-NAV HITAM -->
+<div class="subbar">
+  <a href="#intro">INTRO</a>
+  <a href="#agensi">INVASION DC</a>
+</div>
 
-        <div class="jadwal-section">
-            <h2 class="judul-bagian">📅 Schedule</h2>
-            <div class="jadwal-grid">
-                <div class="jadwal-kolom jadwal-lama">
-                    <h4>🕒 Schedule</h4>
+<!-- HERO -->
+<main id="top" class="hero">
+  <h1><span class="gem"></span>6REATS</h1>
+  <p class="tag">6 Bintang • Satu Langit • Satu Harapan</p>
+  <div class="pill">Anniversary · 12 Mei 2025</div>
+  <div class="hero-cta">
+    <a class="btn" href="https://www.instagram.com/sobat6reats?igsh=aW9lbTM4aDJ2bjI3" target="_blank" rel="noopener">Instagram</a>
+    <a class="btn" href="https://www.tiktok.com/@sobat.6reats?_r=1&_t=ZS-992q61W8XUP" target="_blank" rel="noopener">TikTok</a>
+  </div>
+</main>
 
-                    <div class="jadwal-item">
-                        <span class="tanggal">19 Oktober 2025</span>
-                        <span class="kegiatan">K-Nation Event 2025</span>
-                    </div>
-                    <div class="jadwal-item">
-                        <span class="tanggal">25 Oktober 2025</span>
-                        <span class="kegiatan">Sangsang Festival 2025</span>
-                    </div>
-                    <div class="jadwal-item">
-                        <span class="tanggal">16 November 2025</span>
-                        <span class="kegiatan">Road To Invasion Showcase Vol.5</span>
-                    </div>
-                    <div class="jadwal-item">
-                        <span class="tanggal">22 November 2025</span>
-                        <span class="kegiatan">Hansan Festival 2025</span>
-                    </div>
-                    <div class="jadwal-item">
-                        <span class="tanggal">29 November 2025</span>
-                        <span class="kegiatan">Project Overdrive</span>
-                    </div>
-                    <div class="jadwal-item">
-                        <span class="tanggal">20 Desember 2025</span>
-                        <span class="kegiatan">Peach Poppy</span>
-                    </div>
-                    <div class="jadwal-item">
-                        <span class="tanggal">20 Desember 2025</span>
-                        <span class="kegiatan">Br1tish Noraebang Vol.2</span>
-                    </div>
-                    <div class="jadwal-item">
-                        <span class="tanggal">24 Januari 2026</span>
-                        <span class="kegiatan">Invasion Showcase Vol.5</span>
-                    </div>
-                    <div class="jadwal-item">
-                        <span class="tanggal">25 Januari 2026</span>
-                        <span class="kegiatan">2th Anniversary TWS</span>
-                    </div>
-                    <div class="jadwal-item">
-                        <span class="tanggal">13 Februari 2026</span>
-                        <span class="kegiatan">KCC ID Event</span>
-                    </div>
-                    <div class="jadwal-item">
-                        <span class="tanggal">01 Maret 2026</span>
-                        <span class="kegiatan">Bukberin Kpop 2026</span>
-                    </div>
-                    <div class="jadwal-item">
-                        <span class="tanggal">11 April 2026</span>
-                        <span class="kegiatan">The Hidden Of Journey : Beyond The Lines</span>
-                    </div>
-                    <div class="jadwal-item">
-                        <span class="tanggal">16 Mei 2026</span>
-                        <span class="kegiatan">TWS Comeback Special Noraebang</span>
-                    </div>
-                    <div class="jadwal-item">
-                        <span class="tanggal">30 Mei 2026</span>
-                        <span class="kegiatan">Pajama Party</span>
-                    </div>
-                    <div class="jadwal-item">
-                        <span class="tanggal">04 Juni 2026</span>
-                        <span class="kegiatan">Polytorn Indonesia 2026</span>
-                    </div>
-                    <div class="jadwal-item">
-                        <span class="tanggal">07 Juni 2026</span>
-                        <span class="kegiatan">Project You You</span>
-                    </div>
-                    <div class="jadwal-item">
-                        <span class="tanggal">14 Juni 2026</span>
-                        <span class="kegiatan">Let's Choom 2026</span>
-                    </div>
-                    <div class="jadwal-item">
-                        <span class="tanggal">26 Juli 2026</span>
-                        <span class="kegiatan">Event Cafe</span>
-                    </div>
-                    <div class="jadwal-item">
-                        <span class="tanggal">09 Agustus 2026</span>
-                        <span class="kegiatan">K-Food & K-Seafood 2026</span>
-                    </div>
-                </div>
+<!-- INTRO -->
+<section class="statement" id="intro">
+  <div class="frames"><i></i><i></i><i></i><i></i></div>
+  <h2>Selamat datang!<br>Yuk kenalan</h2>
+  <p>Enam bintang yang bersatu dalam samudra biru, kami berlayar bersama membawa harapan, mimpi, dan semangat yang tak pernah padam. Yuk kenalan!</p>
+</section>
 
-                <div class="jadwal-kolom jadwal-baru">
-                    <h4>✨ Upcoming Schedule</h4>
-                    <div class="jadwal-item">
-                        <span class="tanggal">15 November 2026</span>
-                        <span class="kegiatan">Hansan Festival 2026</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <h2 class="judul-bagian">👤 Member</h2>
-        <section class="members-grid">
-            <div class="member-card shinyu">
-                <div class="kepala-kartu">
-                    <img src="aric.jpeg" alt="Aric" class="foto-profil">
-                    <div>
-                        <h3 class="stage-name">Aric</h3>
-                        <p class="real-name">(Shinyu)</p>
-                    </div>
-                </div>
-                <p class="birth-date">🎂 15 Januari 2000</p>
-                <div class="info-tambahan">
-                    <span class="mbti-badge">✨ MBTI: —</span>
-                    <a href="https://www.instagram.com/aaareec?igsh=cXp1YTdoamNqMHgx" target="_blank" class="ig-link">📷 @aaareec</a>
-                </div>
-                <p class="message">"Aku paling tua di sini, tapi di atas panggung, usia nggak pernah jadi soal — yang ada cuma detak musik dan kita berenam" 🌊</p>
-            </div>
-
-            <div class="member-card dohoon">
-                <div class="kepala-kartu">
-                    <img src="isal.jpeg" alt="Isal" class="foto-profil">
-                    <div>
-                        <h3 class="stage-name">Isal</h3>
-                        <p class="real-name">(Dohoon)</p>
-                    </div>
-                </div>
-                <p class="birth-date">🎂 02 Maret 2002</p>
-                <div class="info-tambahan">
-                    <span class="mbti-badge">✨ MBTI: ENFJ</span>
-                    <a href="https://www.instagram.com/faizalmzd_?igsh=cjh5Y2Z6NGFvamNj" target="_blank" class="ig-link">📷 @faizalmzd_</a>
-                </div>
-                <p class="message">"Katanya aku manja, tapi begitu berdiri di tengah panggung, semua orang harus melihat aku." 🧊</p>
-            </div>
-
-            <div class="member-card youngjae">
-                <div class="kepala-kartu">
-                    <img src="elio.jpeg" alt="Elio" class="foto-profil">
-                    <div>
-                        <h3 class="stage-name">Elio</h3>
-                        <p class="real-name">(Youngjae)</p>
-                    </div>
-                </div>
-                <p class="birth-date">🎂 15 Mei 2006</p>
-                <div class="info-tambahan">
-                    <span class="mbti-badge">✨ MBTI: —</span>
-                    <a href="https://www.instagram.com/oniliciouzz?igsh=a2RqZDdjenA4MWdq" target="_blank" class="ig-link">📷 @oniliciouzz</a>
-                </div>
-                <p class="message">"Aku pastikan semua orang di sekitarku merasa nyaman." 💧</p>
-            </div>
-
-            <div class="member-card hanjin">
-                <div class="kepala-kartu">
-                    <img src="rafli.jpeg" alt="Rafli" class="foto-profil">
-                    <div>
-                        <h3 class="stage-name">Rafli</h3>
-                        <p class="real-name">(Hanjin)</p>
-                    </div>
-                </div>
-                <p class="birth-date">🎂 24 September 2000</p>
-                <div class="info-tambahan">
-                    <span class="mbti-badge">✨ MBTI: INFJ</span>
-                    <a href="https://www.instagram.com/rafliamarizkii?igsh=cWl2OWxxYXNvbzcx" target="_blank" class="ig-link">📷 @rafliamarizkii</a>
-                </div>
-                <p class="message">"Cari aku boleh susah pas sesi foto, tenang aja — aku selalu kembali pas paling dibutuhkan." ⚓</p>
-            </div>
-
-            <div class="member-card jihoon">
-                <div class="kepala-kartu">
-                    <img src="feri.jpeg" alt="Feri" class="foto-profil">
-                    <div>
-                        <h3 class="stage-name">Feri</h3>
-                        <p class="real-name">(Jihoon)</p>
-                    </div>
-                </div>
-                <p class="birth-date">🎂 12 Februari 2001</p>
-                <div class="info-tambahan">
-                    <span class="mbti-badge">✨ MBTI: ISTP</span>
-                    <a href="https://www.instagram.com/ferifird_?igsh=MWo3Z2Q2NGtmNzZmaQ==" target="_blank" class="ig-link">📷 @ferifird_</a>
-                </div>
-                <p class="message">"Jadi pemimpin itu bukan soal siapa yang paling serius, tapi siapa yang bisa bikin yang lain tetap semangat sampai lagu terakhir." 💙</p>
-            </div>
-
-            <div class="member-card kyungmin">
-                <div class="kepala-kartu">
-                    <img src="carlos.jpeg" alt="Carlos" class="foto-profil">
-                    <div>
-                        <h3 class="stage-name">Carlos</h3>
-                        <p class="real-name">(Kyungmin)</p>
-                    </div>
-                </div>
-                <p class="birth-date">🎂 06 Maret 2007</p>
-                <div class="info-tambahan">
-                    <span class="mbti-badge">✨ MBTI: —</span>
-                    <a href="https://www.instagram.com/carlosmlaksana?igsh=b21nZjdxcjg5YXo1" target="_blank" class="ig-link">📷 @carlosmlaksana</a>
-                </div>
-                <p class="message">"Aku yang paling muda, tapi soal semangat — aku nggak pernah mau jadi yang paling belakang." 💎</p>
-            </div>
-        </section>
-
-        <h2 class="judul-bagian">📸 Memory</h2>
-        <div class="galeri">
-            <div class="bungkus-foto">
-                <img src="k-nation event 2025.jpeg" alt="K-Nation Event 2025" class="foto-item">
-                <p class="keterangan-foto">K-Nation Event 2025</p>
-            </div>
-            <div class="bungkus-foto">
-                <img src="project overdrive 2.jpeg" alt="Project Overdrive" class="foto-item">
-                <p class="keterangan-foto">Project Overdrive</p>
-            </div>
-            <div class="bungkus-foto">
-                <img src="invasion showcase vol.5.jpeg" alt="Invasion Showcase Vol.5" class="foto-item">
-                <p class="keterangan-foto">Invasion Showcase Vol.5</p>
-            </div>
-            <div class="bungkus-foto">
-                <img src="2th anniversary tws.jpeg" alt="2nd Anniversary TWS" class="foto-item">
-                <p class="keterangan-foto">2nd Anniversary TWS</p>
-            </div>
-            <div class="bungkus-foto">
-                <img src="tahun baru seollal bersama kcci.jpeg" alt="KCC ID Event" class="foto-item">
-                <p class="keterangan-foto">KCC ID Event</p>
-            </div>
-            <div class="bungkus-foto">
-                <img src="pajama party.jpeg" alt="Pajama Party" class="foto-item">
-                <p class="keterangan-foto">Pajama Party</p>
-            </div>
-            <div class="bungkus-foto">
-                <img src="project you you.jpeg" alt="Project You You" class="foto-item">
-                <p class="keterangan-foto">Project You You</p>
-            </div>
-            <div class="bungkus-foto">
-                <img src="let's choom.jpeg" alt="Let's Choom 2026" class="foto-item">
-                <p class="keterangan-foto">Let's Choom 2026</p>
-            </div>
-            <div class="bungkus-foto">
-                <img src="event cafe.jpeg" alt="Event Cafe" class="foto-item">
-                <p class="keterangan-foto">Event Cafe</p>
-            </div>
-            <div class="bungkus-foto">
-                <img src="k-food & k-seafood festa 2026.jpeg" alt="K-Food & K-Seafood Festa 2026" class="foto-item">
-                <p class="keterangan-foto">K-Food & K-Seafood Festa 2026</p>
-            </div>
-        </div>
-
-        <h2 class="judul-bagian">💙 Family</h2>
-        <div class="galeri foto-keluarga">
-            <div class="bungkus-foto">
-                <img src="family invasion.jpeg" alt="Invasion Showcase 2025" class="foto-item">
-                <p class="keterangan-foto">Invasion Showcase 2025</p>
-            </div>
-            <div class="bungkus-foto">
-                <img src="family overdrive.jpeg" alt="Project Overdrive" class="foto-item">
-                <p class="keterangan-foto">Project Overdrive</p>
-            </div>
-            <div class="bungkus-foto">
-                <img src="family 42.jpeg" alt="Anniversary TWS" class="foto-item">
-                <p class="keterangan-foto">Anniversary TWS</p>
-            </div>
-            <div class="bungkus-foto">
-                <img src="family you you.jpeg" alt="Project You You" class="foto-item">
-                <p class="keterangan-foto">Project You You</p>
-            </div>
-            <div class="bungkus-foto">
-                <img src="family let's choom.jpeg" alt="Let's Choom 2026" class="foto-item">
-                <p class="keterangan-foto">Let's Choom 2026</p>
-            </div>
-            <div class="bungkus-foto">
-                <img src="family cafe.jpeg" alt="Event Cafe" class="foto-item">
-                <p class="keterangan-foto">Event Cafe</p>
-            </div>
-        </div>
-
-        <div class="agensi-section">
-            <h3 class="agensi-judul">🏢 INVASION DC</h3>
-            <p class="agensi-desc">Ikuti juga channel resmi INVASION DC</p>
-            <div class="agensi-sosmed">
-                <a href="https://www.instagram.com/invasion__dc?igsh=MTBveGlub2MycWQ4NA==" target="_blank" class="agensi-btn btn-agensi-ig">
-                    📷 Instagram
-                </a>
-                <a href="https://youtube.com/@invasiondc?si=Cc-h2fBx_Ij8G45M" target="_blank" class="agensi-btn btn-agensi-yt">
-                    ▶️ YouTube
-                </a>
-                <a href="https://www.tiktok.com/@invasiondc?_r=1&_t=ZS-992pGlHY7Hd" target="_blank" class="agensi-btn btn-agensi-tt">
-                    🎵 TikTok
-                </a>
-            </div>
-        </div>
-
-        <footer>
-            <p><strong>6reats</strong> 💙 Enam bintang dalam satu langit biru, bersama kalian selamanya 🌊</p>
-            <p>Terima kasih telah berlayar bersama kami. Mari terus melaju menuju masa depan yang cerah! ⚓✨</p>
-        </footer>
+<!-- SCHEDULE -->
+<section class="block" id="schedule">
+  <div class="eyebrow">Jadwal</div>
+  <h2 class="title">Sched<em>ule</em></h2>
+  <div class="sched">
+    <div>
+      <h3>Schedule</h3>
+      <div class="row"><span class="d">19 Oktober 2025</span><span class="e">K-Nation Event 2025</span></div>
+      <div class="row"><span class="d">25 Oktober 2025</span><span class="e">Sangsang Festival 2025</span></div>
+      <div class="row"><span class="d">16 November 2025</span><span class="e">Road To Invasion Showcase Vol.5</span></div>
+      <div class="row"><span class="d">22 November 2025</span><span class="e">Hansan Festival 2025</span></div>
+      <div class="row"><span class="d">29 November 2025</span><span class="e">Project Overdrive</span></div>
+      <div class="row"><span class="d">20 Desember 2025</span><span class="e">Peach Poppy</span></div>
+      <div class="row"><span class="d">20 Desember 2025</span><span class="e">Br1tish Noraebang Vol.2</span></div>
+      <div class="row"><span class="d">24 Januari 2026</span><span class="e">Invasion Showcase Vol.5</span></div>
+      <div class="row"><span class="d">25 Januari 2026</span><span class="e">2th Anniversary TWS</span></div>
+      <div class="row"><span class="d">13 Februari 2026</span><span class="e">KCC ID Event</span></div>
+      <div class="row"><span class="d">01 Maret 2026</span><span class="e">Bukberin Kpop 2026</span></div>
+      <div class="row"><span class="d">11 April 2026</span><span class="e">The Hidden Of Journey : Beyond The Lines</span></div>
+      <div class="row"><span class="d">16 Mei 2026</span><span class="e">TWS Comeback Special Noraebang</span></div>
+      <div class="row"><span class="d">30 Mei 2026</span><span class="e">Pajama Party</span></div>
+      <div class="row"><span class="d">04 Juni 2026</span><span class="e">Polytorn Indonesia 2026</span></div>
+      <div class="row"><span class="d">07 Juni 2026</span><span class="e">Project You You</span></div>
+      <div class="row"><span class="d">14 Juni 2026</span><span class="e">Let's Choom 2026</span></div>
+      <div class="row"><span class="d">26 Juli 2026</span><span class="e">Event Cafe</span></div>
+      <div class="row"><span class="d">09 Agustus 2026</span><span class="e">K-Food &amp; K-Seafood 2026</span></div>
+      <div class="row"><span class="d">14 November 2026</span><span class="e">TWS: Noraebang Party</span></div>
+      <div class="row"><span class="d">15 November 2026</span><span class="e">Hansan Festival</span></div>
+      <div class="row"><span class="d">12 Desember 2026</span><span class="e">Invasion Showcase 5.5</span></div>
     </div>
+    <div class="upcoming">
+      <h3>Upcoming Schedule</h3>
+      <div class="row"><span class="d">—</span><span class="e">Belum ada jadwal, tunggu info selanjutnya ✨</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- MEMBER -->
+<section class="block" id="member">
+  <div class="eyebrow">Enam bintang</div>
+  <h2 class="title">Mem<em>ber</em></h2>
+  <div class="members">
+
+    <article class="card">
+      <div class="card-head">
+        <img class="avatar" src="aric.jpeg" alt="Aric">
+        <div><h3 class="stage">Aric</h3><p class="real">(Shinyu)</p></div>
+      </div>
+      <div class="chips">
+        <span class="chip">15 Januari 2000</span>
+        <span class="chip">MBTI: —</span>
+        <a class="chip ig" href="https://www.instagram.com/aaareec?igsh=cXp1YTdoamNqMHgx" target="_blank" rel="noopener">@aaareec</a>
+      </div>
+      <p class="quote">"Aku paling tua di sini, tapi di atas panggung, usia nggak pernah jadi soal — yang ada cuma detak musik dan kita berenam" 🌊</p>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <img class="avatar" src="isal.jpeg" alt="Isal">
+        <div><h3 class="stage">Isal</h3><p class="real">(Dohoon)</p></div>
+      </div>
+      <div class="chips">
+        <span class="chip">02 Maret 2002</span>
+        <span class="chip">MBTI: ENFJ</span>
+        <a class="chip ig" href="https://www.instagram.com/faizalmzd_?igsh=cjh5Y2Z6NGFvamNj" target="_blank" rel="noopener">@faizalmzd_</a>
+      </div>
+      <p class="quote">"Katanya aku manja, tapi begitu berdiri di tengah panggung, semua orang harus melihat aku." 🧊</p>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <img class="avatar" src="elio.jpeg" alt="Elio">
+        <div><h3 class="stage">Elio</h3><p class="real">(Youngjae)</p></div>
+      </div>
+      <div class="chips">
+        <span class="chip">15 Mei 2006</span>
+        <span class="chip">MBTI: —</span>
+        <a class="chip ig" href="https://www.instagram.com/oniliciouzz?igsh=a2RqZDdjenA4MWdq" target="_blank" rel="noopener">@oniliciouzz</a>
+      </div>
+      <p class="quote">"Aku pastikan semua orang di sekitarku merasa nyaman." 💧</p>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <img class="avatar" src="rafli.jpeg" alt="Rafli">
+        <div><h3 class="stage">Rafli</h3><p class="real">(Hanjin)</p></div>
+      </div>
+      <div class="chips">
+        <span class="chip">24 September 2000</span>
+        <span class="chip">MBTI: INFJ</span>
+        <a class="chip ig" href="https://www.instagram.com/rafliamarizkii?igsh=cWl2OWxxYXNvbzcx" target="_blank" rel="noopener">@rafliamarizkii</a>
+      </div>
+      <p class="quote">"Cari aku boleh susah pas sesi foto, tenang aja — aku selalu kembali pas paling dibutuhkan." ⚓</p>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <img class="avatar" src="feri.jpeg" alt="Feri">
+        <div><h3 class="stage">Feri</h3><p class="real">(Jihoon)</p></div>
+      </div>
+      <div class="chips">
+        <span class="chip">12 Februari 2001</span>
+        <span class="chip">MBTI: ISTP</span>
+        <a class="chip ig" href="https://www.instagram.com/ferifird_?igsh=MWo3Z2Q2NGtmNzZmaQ==" target="_blank" rel="noopener">@ferifird_</a>
+      </div>
+      <p class="quote">"Jadi pemimpin itu bukan soal siapa yang paling serius, tapi siapa yang bisa bikin yang lain tetap semangat sampai lagu terakhir." 💙</p>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <img class="avatar" src="carlos.jpeg" alt="Carlos">
+        <div><h3 class="stage">Carlos</h3><p class="real">(Kyungmin)</p></div>
+      </div>
+      <div class="chips">
+        <span class="chip">06 Maret 2007</span>
+        <span class="chip">MBTI: —</span>
+        <a class="chip ig" href="https://www.instagram.com/carlosmlaksana?igsh=b21nZjdxcjg5YXo1" target="_blank" rel="noopener">@carlosmlaksana</a>
+      </div>
+      <p class="quote">"Aku yang paling muda, tapi soal semangat — aku nggak pernah mau jadi yang paling belakang." 💎</p>
+    </article>
+
+  </div>
+</section>
+
+<!-- MEMORY -->
+<section class="block" id="memory">
+  <div class="eyebrow">Kenangan</div>
+  <h2 class="title">Mem<em>ory</em></h2>
+  <div class="gallery">
+    <figure><img src="k-nation event 2025.jpeg" alt="K-Nation Event 2025" loading="lazy"><figcaption>K-Nation Event 2025</figcaption></figure>
+    <figure><img src="project overdrive 2.jpeg" alt="Project Overdrive" loading="lazy"><figcaption>Project Overdrive</figcaption></figure>
+    <figure><img src="invasion showcase vol.5.jpeg" alt="Invasion Showcase Vol.5" loading="lazy"><figcaption>Invasion Showcase Vol.5</figcaption></figure>
+    <figure><img src="2th anniversary tws.jpeg" alt="2nd Anniversary TWS" loading="lazy"><figcaption>2nd Anniversary TWS</figcaption></figure>
+    <figure><img src="tahun baru seollal bersama kcci.jpeg" alt="KCC ID Event" loading="lazy"><figcaption>KCC ID Event</figcaption></figure>
+    <figure><img src="pajama party.jpeg" alt="Pajama Party" loading="lazy"><figcaption>Pajama Party</figcaption></figure>
+    <figure><img src="project you you.jpeg" alt="Project You You" loading="lazy"><figcaption>Project You You</figcaption></figure>
+    <figure><img src="let's choom.jpeg" alt="Let's Choom 2026" loading="lazy"><figcaption>Let's Choom 2026</figcaption></figure>
+    <figure><img src="event cafe.jpeg" alt="Event Cafe" loading="lazy"><figcaption>Event Cafe</figcaption></figure>
+    <figure><img src="k-food & k-seafood festa 2026.jpeg" alt="K-Food &amp; K-Seafood Festa 2026" loading="lazy"><figcaption>K-Food &amp; K-Seafood Festa 2026</figcaption></figure>
+    <figure><img src="event cafe.jpeg" alt="Event Cafe" loading="lazy"><figcaption>Event Cafe</figcaption></figure>
+  </div>
+</section>
+
+<!-- FAMILY -->
+<section class="block" id="family">
+  <div class="eyebrow">Bersama</div>
+  <h2 class="title">Fam<em>ily</em></h2>
+  <div class="gallery family">
+    <figure><img src="family invasion.jpeg" alt="Invasion Showcase 2025" loading="lazy"><figcaption>Invasion Showcase 2025</figcaption></figure>
+    <figure><img src="family overdrive.jpeg" alt="Project Overdrive" loading="lazy"><figcaption>Project Overdrive</figcaption></figure>
+    <figure><img src="family 42.jpeg" alt="Anniversary TWS" loading="lazy"><figcaption>Anniversary TWS</figcaption></figure>
+    <figure><img src="family you you.jpeg" alt="Project You You" loading="lazy"><figcaption>Project You You</figcaption></figure>
+    <figure><img src="family let's choom.jpeg" alt="Let's Choom 2026" loading="lazy"><figcaption>Let's Choom 2026</figcaption></figure>
+    <figure><img src="family cafe.jpeg" alt="Event Cafe" loading="lazy"><figcaption>Event Cafe</figcaption></figure>
+  </div>
+</section>
+
+<!-- INVASION DC -->
+<div class="agency" id="agensi">
+  <div class="eyebrow">Agensi</div>
+  <h3>Invasion DC</h3>
+  <p>Ikuti juga channel resmi INVASION DC</p>
+  <div class="links">
+    <a class="btn" href="https://www.instagram.com/invasion__dc?igsh=MTBveGlub2MycWQ4NA==" target="_blank" rel="noopener">Instagram</a>
+    <a class="btn" href="https://youtube.com/@invasiondc?si=Cc-h2fBx_Ij8G45M" target="_blank" rel="noopener">YouTube</a>
+    <a class="btn" href="https://www.tiktok.com/@invasiondc?_r=1&_t=ZS-992pGlHY7Hd" target="_blank" rel="noopener">TikTok</a>
+  </div>
+</div>
+
+<footer>
+  <p><strong>6reats</strong> 💙 Enam bintang dalam satu langit biru, bersama kalian selamanya 🌊</p>
+  <p>Terima kasih telah bersama kami. Mari terus melaju menuju masa depan yang cerah! ⚓✨</p>
+</footer>
+
+<script>
+  // Garis bawah menu mengikuti bagian yang sedang dilihat
+  (function () {
+    var links = document.querySelectorAll('#menu a');
+    var map = {};
+    links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          links.forEach(function (a) { a.classList.remove('active'); });
+          if (map[en.target.id]) map[en.target.id].classList.add('active');
+        }
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    Object.keys(map).forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) obs.observe(el);
+    });
+  })();
+</script>
 </body>
 </html>
